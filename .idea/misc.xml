@@ -4,13 +4,16 @@
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
-        <option value="$PROJECT_DIR$/pom.xml" />
-        <option value="$PROJECT_DIR$/database/pom.xml" />
         <option value="$PROJECT_DIR$/proto/pom.xml" />
-        <option value="$PROJECT_DIR$/service_tier/pom.xml" />
+        <option value="$PROJECT_DIR$/Client/pom.xml" />
+        <option value="$PROJECT_DIR$/database/pom.xml" />
         <option value="$PROJECT_DIR$/shared_DTOs/pom.xml" />
+        <option value="$PROJECT_DIR$/service_Reception_tier/pom.xml" />
+        <option value="$PROJECT_DIR$/Service_Butchering_tier/pom.xml" />
       </list>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
 </project>

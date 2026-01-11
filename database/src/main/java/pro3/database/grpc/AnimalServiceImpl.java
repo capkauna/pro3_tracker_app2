@@ -1,6 +1,5 @@
 package pro3.database.grpc;
 
-
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
 import net.devh.boot.grpc.server.service.GrpcService;
@@ -15,7 +14,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 
-@GrpcService
+@GrpcService // This annotation makes this class a gRPC server that listens on the port defined in application.properties
 public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
 
   private final AnimalService animalService;
@@ -31,33 +30,30 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   @Override
   public void addAnimal(AnimalRegistrationRequest protoRequest,
       StreamObserver<AnimalInfoResponse> responseObserver) {
-
     try {
-      // 1. Convert from Protobuf Message -> DTO
+      // Convert from Protobuf Message -> DTO
       AnimalRegistrationRequestDTO requestDTO = protoToDto(protoRequest);
 
-      // 2. Call your existing business logic service
+      // We just save data and return the result.
       AnimalInfoResponseDTO responseDTO = animalService.createAnimal(requestDTO);
 
-      // 3. Convert from DTO -> Protobuf Message
+      // Convert from DTO -> Protobuf Message
       AnimalInfoResponse protoResponse = dtoToProto(responseDTO);
 
-      // 4. Send the gRPC response
+      // Send the gRPC response back to the Logic Tier
       responseObserver.onNext(protoResponse);
       responseObserver.onCompleted();
 
     } catch (DateTimeParseException e) {
-      // Handle the case where the client sent a bad date string
       responseObserver.onError(
-          io.grpc.Status.INVALID_ARGUMENT
+          Status.INVALID_ARGUMENT
               .withDescription("Invalid date format. Please use YYYY-MM-DD.")
               .asRuntimeException()
       );
     } catch (Exception e) {
-      // Handle other potential errors (like database constraints)
       responseObserver.onError(
-          io.grpc.Status.INTERNAL
-              .withDescription(e.getMessage())
+          Status.INTERNAL
+              .withDescription("Error saving animal: " + e.getMessage())
               .asRuntimeException()
       );
     }
@@ -67,13 +63,10 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   // R2: GetAnimalByRegNo
   // ----------------------------------------------------
   @Override
-  public void getAnimalByRegNo(
-      GetAnimalByRegNoRequest request,
-      StreamObserver<AnimalInfoResponse> responseObserver
-  ) {
+  public void getAnimalByRegNo(GetAnimalByRegNoRequest request,
+      StreamObserver<AnimalInfoResponse> responseObserver) {
     try {
       String regNo = request.getRegNo();
-
       Optional<AnimalInfoResponseDTO> optional = animalService.getAnimalByRegNo(regNo);
 
       if (optional.isEmpty()) {
@@ -85,15 +78,13 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
         return;
       }
 
-      AnimalInfoResponseDTO dto = optional.get();
-      AnimalInfoResponse proto = dtoToProto(dto);
-
+      AnimalInfoResponse proto = dtoToProto(optional.get());
       responseObserver.onNext(proto);
       responseObserver.onCompleted();
     } catch (Exception e) {
       responseObserver.onError(
           Status.INTERNAL
-              .withDescription("Failed to get animal by regNo: " + e.getMessage())
+              .withDescription("Failed to get animal: " + e.getMessage())
               .asRuntimeException()
       );
     }
@@ -103,15 +94,12 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   // R3: GetAnimalsByOrigin
   // ----------------------------------------------------
   @Override
-  public void getAnimalsByOrigin(
-      GetAnimalsByOriginRequest request,
-      StreamObserver<AnimalListResponse> responseObserver
-  ) {
+  public void getAnimalsByOrigin(GetAnimalsByOriginRequest request,
+      StreamObserver<AnimalListResponse> responseObserver) {
     try {
-      String origin = request.getOrigin();
+      List<AnimalInfoResponseDTO> dtos = animalService.getAnimalsByOrigin(request.getOrigin());
 
-      List<AnimalInfoResponseDTO> dtos = animalService.getAnimalsByOrigin(origin);
-
+      // Build the list response
       AnimalListResponse.Builder listBuilder = AnimalListResponse.newBuilder();
       for (AnimalInfoResponseDTO dto : dtos) {
         listBuilder.addAnimals(dtoToProto(dto));
@@ -132,13 +120,10 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   // R4: GetAnimalsByDate
   // ----------------------------------------------------
   @Override
-  public void getAnimalsByDate(
-      GetAnimalsByDateRequest request,
-      StreamObserver<AnimalListResponse> responseObserver
-  ) {
+  public void getAnimalsByDate(GetAnimalsByDateRequest request,
+      StreamObserver<AnimalListResponse> responseObserver) {
     try {
-      LocalDate date = protoDateToLocalDate(request.getDate());
-
+      LocalDate date = LocalDate.parse(request.getDate());
       List<AnimalInfoResponseDTO> dtos = animalService.getAnimalsByDate(date);
 
       AnimalListResponse.Builder listBuilder = AnimalListResponse.newBuilder();
@@ -148,14 +133,13 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
 
       responseObserver.onNext(listBuilder.build());
       responseObserver.onCompleted();
-     } catch (DateTimeParseException e) {
+    } catch (DateTimeParseException e) {
       responseObserver.onError(
-          io.grpc.Status.INVALID_ARGUMENT
+          Status.INVALID_ARGUMENT
               .withDescription("Invalid date format. Please use YYYY-MM-DD.")
               .asRuntimeException()
       );
-    }
-    catch (Exception e) {
+    } catch (Exception e) {
       responseObserver.onError(
           Status.INTERNAL
               .withDescription("Failed to get animals by date: " + e.getMessage())
@@ -168,28 +152,21 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   // R5: MarkAnimalAsButchered
   // ----------------------------------------------------
   @Override
-  public void markAnimalAsButchered(
-      MarkAnimalButchered request,
-      StreamObserver<AnimalInfoResponse> responseObserver
-  ) {
-    int animalId = request.getAnimalId();
-
+  public void markAnimalAsButchered(MarkAnimalButchered request,
+      StreamObserver<AnimalInfoResponse> responseObserver) {
     try {
-      // Service returns Optional<AnimalInfoResponseDTO>
-      Optional<AnimalInfoResponseDTO> optional = animalService.markAnimalAsButchered(animalId);
+      Optional<AnimalInfoResponseDTO> optional = animalService.markAnimalAsButchered(request.getAnimalId());
 
       if (optional.isEmpty()) {
         responseObserver.onError(
             Status.NOT_FOUND
-                .withDescription("Animal with id " + animalId + " not found")
+                .withDescription("Animal with id " + request.getAnimalId() + " not found")
                 .asRuntimeException()
         );
         return;
       }
 
-      AnimalInfoResponseDTO dto = optional.get();
-      AnimalInfoResponse proto = dtoToProto(dto);
-
+      AnimalInfoResponse proto = dtoToProto(optional.get());
       responseObserver.onNext(proto);
       responseObserver.onCompleted();
     } catch (Exception e) {
@@ -202,35 +179,26 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   }
 
   // ----------------------------------------------------
-  // Mapping helpers
+  // Helper Methods
   // ----------------------------------------------------
-
   private AnimalRegistrationRequestDTO protoToDto(AnimalRegistrationRequest proto) {
     AnimalRegistrationRequestDTO dto = new AnimalRegistrationRequestDTO();
     dto.setWeight(proto.getWeight());
     dto.setRegNo(proto.getRegNo());
     dto.setOrigin(proto.getOrigin());
+    // Basic parse; error handling happens in the main method
     dto.setDate(LocalDate.parse(proto.getDate()));
     return dto;
   }
 
   private AnimalInfoResponse dtoToProto(AnimalInfoResponseDTO dto) {
-
-    String isoDate = dto.getRegistrationDate().toString();
-
     return AnimalInfoResponse.newBuilder()
         .setAnimalId(dto.getAnimalid())
         .setWeight(dto.getWeight())
         .setRegNo(dto.getRegNo())
         .setOrigin(dto.getOrigin())
-        .setRegistrationDate(isoDate)
+        .setRegistrationDate(dto.getRegistrationDate().toString())
         .setIsButchered(dto.isButchered())
         .build();
   }
-
-  private LocalDate protoDateToLocalDate(String protoDate) {
-    return LocalDate.parse(protoDate);
-  }
-
-
 }
