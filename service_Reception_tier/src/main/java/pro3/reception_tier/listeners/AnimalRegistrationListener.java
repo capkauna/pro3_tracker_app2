@@ -1,14 +1,19 @@
-package pro3.service_tier.listeners;
+package pro3.reception_tier.listeners;
 
 import net.devh.boot.grpc.client.inject.GrpcClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import pro3.service_tier.config.RabbitMQConfig; // Ensure you have this class from previous steps
+import pro3.shared_dtos.dtos.Animal.AnimalInfoResponseDTO;
 import pro3.shared_dtos.dtos.Animal.AnimalRegistrationRequestDTO;
+import slaughterhouse.assignment.grpc.AnimalInfoResponse;
 import slaughterhouse.assignment.grpc.AnimalRegistrationRequest;
 import slaughterhouse.assignment.grpc.AnimalServiceGrpc;
+
+import java.time.LocalDate;
 
 @Component
 public class AnimalRegistrationListener {
@@ -18,6 +23,9 @@ public class AnimalRegistrationListener {
   // Inject the gRPC client to talk to the Database Tier
   @GrpcClient("database-service")
   private AnimalServiceGrpc.AnimalServiceBlockingStub animalStub;
+  //inject rabbitmq template for publishing events
+  @Autowired
+  private RabbitTemplate rabbitTemplate;
 
   // Listen to the specific queue defined in your Config
   @RabbitListener(queues = "q.animal-registration")
@@ -33,9 +41,29 @@ public class AnimalRegistrationListener {
           .setDate(requestDTO.getDate().toString())
           .build();
 
-      // 2. Call the Database Tier synchronously
-      animalStub.addAnimal(grpcRequest);
-      log.info(" [RABBIT LISTENER] Recovered and saved animal from queue.");
+
+      AnimalInfoResponse response = animalStub.addAnimal(grpcRequest); // Capture the response!
+
+      log.info(" [✓] Animal saved to DB. ID: {}", response.getAnimalId());
+
+      // 3. NEW: Publish "Animal Ready" event for Butchering
+      // We map the gRPC response back to a DTO to send it to the queue
+      AnimalInfoResponseDTO savedAnimal = new AnimalInfoResponseDTO(
+          response.getAnimalId(),
+          response.getWeight(),
+          response.getRegNo(),
+          LocalDate.parse(response.getRegistrationDate()),
+          response.getOrigin(),
+          false
+      );
+
+      rabbitTemplate.convertAndSend(
+          "slaughterhouse.exchange",
+          "animal.butchering.ready", // New Routing Key
+          savedAnimal
+      );
+
+      log.info(" [=>] Published 'animal.butchering.ready' event.");
 
 
 

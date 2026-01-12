@@ -24,6 +24,14 @@ public class AnimalRegistrationRequestDTO
   @PastOrPresent(message = "Registration date cannot be in the future")
   private LocalDate date;
 
+  public AnimalRegistrationRequestDTO(LocalDate now, double weight, String regNo, String origin)
+  {
+    this.date = now;
+    this.weight = weight;
+    this.regNo = regNo;
+    this.origin = origin;
+  }
+
   // Getters and Setters are required for Spring to map the JSON
   // from the request body into this object.
 

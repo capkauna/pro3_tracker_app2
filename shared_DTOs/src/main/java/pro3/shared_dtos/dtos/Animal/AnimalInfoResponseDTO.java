@@ -31,7 +31,7 @@ public class AnimalInfoResponseDTO
   //for the response into this object.
   //but also for services and controllers to use,so the Animal class doesn't need to be exposed directly
 
-  public int getAnimalid()
+  public int getAnimalId()
   {
     return animalid;
   }

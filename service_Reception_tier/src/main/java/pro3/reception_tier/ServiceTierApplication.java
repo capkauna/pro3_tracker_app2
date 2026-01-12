@@ -1,4 +1,4 @@
-package pro3.service_tier;
+package pro3.reception_tier;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

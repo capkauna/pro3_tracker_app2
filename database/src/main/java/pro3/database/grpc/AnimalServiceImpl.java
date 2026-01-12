@@ -5,6 +5,7 @@ import io.grpc.stub.StreamObserver;
 import net.devh.boot.grpc.server.service.GrpcService;
 import org.springframework.beans.factory.annotation.Autowired;
 import pro3.database.services.AnimalService;
+import pro3.database.services.IAnimalService;
 import pro3.shared_dtos.dtos.Animal.AnimalInfoResponseDTO;
 import pro3.shared_dtos.dtos.Animal.AnimalRegistrationRequestDTO;
 import slaughterhouse.assignment.grpc.*;
@@ -17,15 +18,15 @@ import java.util.Optional;
 @GrpcService // This annotation makes this class a gRPC server that listens on the port defined in application.properties
 public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
 
-  private final AnimalService animalService;
+  private final IAnimalService animalService;
 
   @Autowired
-  public AnimalServiceImpl(AnimalService animalService) {
+  public AnimalServiceImpl(IAnimalService animalService) {
     this.animalService = animalService;
   }
 
   // ----------------------------------------------------
-  // R1: AddAnimal
+  // AddAnimal
   // ----------------------------------------------------
   @Override
   public void addAnimal(AnimalRegistrationRequest protoRequest,
@@ -60,7 +61,7 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   }
 
   // ----------------------------------------------------
-  // R2: GetAnimalByRegNo
+  // GetAnimalByRegNo
   // ----------------------------------------------------
   @Override
   public void getAnimalByRegNo(GetAnimalByRegNoRequest request,
@@ -91,7 +92,7 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   }
 
   // ----------------------------------------------------
-  // R3: GetAnimalsByOrigin
+  // GetAnimalsByOrigin
   // ----------------------------------------------------
   @Override
   public void getAnimalsByOrigin(GetAnimalsByOriginRequest request,
@@ -117,7 +118,7 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   }
 
   // ----------------------------------------------------
-  // R4: GetAnimalsByDate
+  // GetAnimalsByDate
   // ----------------------------------------------------
   @Override
   public void getAnimalsByDate(GetAnimalsByDateRequest request,
@@ -149,7 +150,7 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
   }
 
   // ----------------------------------------------------
-  // R5: MarkAnimalAsButchered
+  // MarkAnimalAsButchered
   // ----------------------------------------------------
   @Override
   public void markAnimalAsButchered(MarkAnimalButchered request,
@@ -193,7 +194,7 @@ public class AnimalServiceImpl extends AnimalServiceGrpc.AnimalServiceImplBase {
 
   private AnimalInfoResponse dtoToProto(AnimalInfoResponseDTO dto) {
     return AnimalInfoResponse.newBuilder()
-        .setAnimalId(dto.getAnimalid())
+        .setAnimalId(dto.getAnimalId())
         .setWeight(dto.getWeight())
         .setRegNo(dto.getRegNo())
         .setOrigin(dto.getOrigin())

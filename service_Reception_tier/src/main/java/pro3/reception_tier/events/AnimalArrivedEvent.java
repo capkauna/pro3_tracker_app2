@@ -1,4 +1,4 @@
-package pro3.service_tier.events;
+package pro3.reception_tier.events;
 
 public class AnimalArrivedEvent
 {

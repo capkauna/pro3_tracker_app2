@@ -1,4 +1,4 @@
-package pro3.service_tier.services;
+package pro3.reception_tier.services;
 
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
@@ -6,7 +6,7 @@ import net.devh.boot.grpc.client.inject.GrpcClient;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import pro3.service_tier.config.RabbitMQConfig;
+import pro3.reception_tier.config.RabbitMQConfig;
 import pro3.shared_dtos.dtos.Animal.AnimalInfoResponseDTO;
 import pro3.shared_dtos.dtos.Animal.AnimalRegistrationRequestDTO;
 import slaughterhouse.assignment.grpc.*;

@@ -7,19 +7,19 @@ option java_multiple_files = true;
 
 service AnimalService {
 
-  // R1: Registers a new animal in the system.
+  // Registers a new animal in the system.
   rpc AddAnimal(AnimalRegistrationRequest) returns (AnimalInfoResponse);
 
-  // R2: Get single animal by registration number
+  // Get single animal by registration number
   rpc GetAnimalByRegNo(GetAnimalByRegNoRequest) returns (AnimalInfoResponse);
 
-  // R3: Get animals by origin
+  // Get animals by origin
   rpc GetAnimalsByOrigin(GetAnimalsByOriginRequest) returns (AnimalListResponse);
 
-  // R4: Get animals by registration date
+  // Get animals by registration date
   rpc GetAnimalsByDate(GetAnimalsByDateRequest) returns (AnimalListResponse);
 
-  // R5: Mark animal as butchered
+  // Mark animal as butchered
   rpc MarkAnimalAsButchered(MarkAnimalButchered) returns (AnimalInfoResponse);
 }
 

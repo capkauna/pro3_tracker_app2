@@ -5,71 +5,53 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="18493e78-a5b0-464d-a0da-b9539699a645" name="Changes" comment="reception works">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/fef7c306-b5e4-4889-a537-af87aea7bab8.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/fef7c306-b5e4-4889-a537-af87aea7bab8/storage_v2/_src_/database/slaughterhouse.jTtrSw.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/fef7c306-b5e4-4889-a537-af87aea7bab8/storage_v2/_src_/database/slaughterhouse.jTtrSw/schema/information_schema.FNRwLQ.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/fef7c306-b5e4-4889-a537-af87aea7bab8/storage_v2/_src_/database/slaughterhouse.jTtrSw/schema/pg_catalog.0S1ZNQ.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources/fef7c306-b5e4-4889-a537-af87aea7bab8/storage_v2/_src_/database/slaughterhouse.jTtrSw/schema/public.abK9xQ.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/reorganized tracker.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Client/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Client/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Client/src/main/java/pro3/client/ClientApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Client/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Client/src/test/java/pro3/client/ClientApplicationTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/ServiceButcheringTierApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/test/java/pro3/butchering/ServiceButcheringTierApplicationTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Client/src/main/java/pro3/client/ConsoleClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Client/src/main/java/pro3/client/config/ClientRabbitConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/config/RabbitMQConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/controllers/ButcheringController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/controllers/FactoryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/listeners/ButcheringCommandListener.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/listeners/ButcheringListener.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/services/ButcheringService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/services/PackagingService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/java/pro3/butchering/services/TraceabilityService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/ProductServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/IAnimalService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/IPartService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/IProductService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/PartService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/ProductService.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/service_Reception_tier/mvnw" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/service_Reception_tier/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/CustomJsonMessageConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/RabbitMQConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/listeners/AnimalRegistrationListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/resources/keystore.p12" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/database/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/database/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/config/RabbitMQConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Client/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Client/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Client/src/main/java/pro3/client/client/AnimalRegistrationClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/Client/src/main/java/pro3/client/client/SystemRestClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Client/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Client/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service_Butchering_tier/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Service_Butchering_tier/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service_Butchering_tier/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Service_Butchering_tier/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/AnimalServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/AnimalServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/GrpcClientConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/listeners/AnimalMessageListener.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/database/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/database/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/Client/.gitattributes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/Client/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/mvnw" beforeDir="false" afterPath="$PROJECT_DIR$/Client/mvnw" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/mvnw.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/Client/mvnw.cmd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/ServiceTierApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/ServiceTierApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/client/AnimalRegistrationClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/Client/src/main/java/pro3/client/client/AnimalRegistrationClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/config/GrpcClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/GrpcClientConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/config/RestClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/RestClientConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/controllers/AnimalRegistrationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/controllers/AnimalRegistrationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/events/AnimalArrivedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/events/AnimalArrivedEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/events/TrayFullEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/events/TrayFullEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/services/ButcheringService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/ButcheringService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/services/PackagingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/PackagingService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/services/ReceptionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/ReceptionService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/java/pro3/service_tier/services/TraceabilityServiceGrpcImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/TraceabilityServiceGrpcImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service_tier/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/PartServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/grpc/PartServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/AnimalService.java" beforeDir="false" afterPath="$PROJECT_DIR$/database/src/main/java/pro3/database/services/AnimalService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proto/src/main/proto/AnimalService.proto" beforeDir="false" afterPath="$PROJECT_DIR$/proto/src/main/proto/AnimalService.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proto/src/main/proto/PartService.proto" beforeDir="false" afterPath="$PROJECT_DIR$/proto/src/main/proto/PartService.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/proto/src/main/proto/traceability.proto" beforeDir="false" afterPath="$PROJECT_DIR$/proto/src/main/proto/traceability.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/ServiceTierApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/ServiceTierApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/CustomJsonMessageConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/config/CustomJsonMessageConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/GrpcClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/config/GrpcClientConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/RabbitMQConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/config/RabbitMQConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/config/RestClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/config/RestClientConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/controllers/AnimalRegistrationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/controllers/AnimalRegistrationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/events/AnimalArrivedEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/events/AnimalArrivedEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/events/TrayFullEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/events/TrayFullEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/listeners/AnimalRegistrationListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/listeners/AnimalRegistrationListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/ButcheringService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/services/ButcheringService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/PackagingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/services/PackagingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/ReceptionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/services/ReceptionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/service_tier/services/TraceabilityServiceGrpcImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/java/pro3/reception_tier/services/TraceabilityServiceGrpcImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/service_Reception_tier/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/service_Reception_tier/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Animal/AnimalInfoResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Animal/AnimalInfoResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Animal/AnimalRegistrationRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Animal/AnimalRegistrationRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Part/PartCreationRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared_DTOs/src/main/java/pro3/shared_dtos/dtos/Part/PartCreationRequestDTO.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +61,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -295,7 +278,7 @@
     <configuration name="ServiceTierApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="service_Reception_tier" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="pro3.service_tier.ServiceTierApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="pro3.reception_tier.ServiceTierApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -324,8 +307,17 @@
       <option name="presentableId" value="Default" />
       <updated>1768158470272</updated>
       <workItem from="1768158471443" duration="8140000" />
-      <workItem from="1768170605693" duration="1252000" />
+      <workItem from="1768170605693" duration="18601000" />
     </task>
+    <task id="LOCAL-00001" summary="reception works">
+      <option name="closed" value="true" />
+      <created>1768171911131</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1768171911131</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

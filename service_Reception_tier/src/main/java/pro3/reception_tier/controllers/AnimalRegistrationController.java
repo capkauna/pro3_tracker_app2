@@ -1,11 +1,11 @@
-package pro3.service_tier.controllers;
+package pro3.reception_tier.controllers;
 
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import pro3.service_tier.services.ReceptionService;
+import pro3.reception_tier.services.ReceptionService;
 import pro3.shared_dtos.dtos.Animal.AnimalInfoResponseDTO;
 import pro3.shared_dtos.dtos.Animal.AnimalRegistrationRequestDTO;
 

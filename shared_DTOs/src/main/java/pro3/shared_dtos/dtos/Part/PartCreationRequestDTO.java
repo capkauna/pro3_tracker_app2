@@ -15,6 +15,17 @@ public class PartCreationRequestDTO
   @Positive(message = "Weight must be a positive number")
   private double weight;
 
+  // Jackson needs this to create the object!
+  public PartCreationRequestDTO() {
+  }
+
+  public PartCreationRequestDTO(PartType partType, int animalId, double v)
+  {
+    this.type = partType;
+    this.animalId = animalId;
+    this.weight = v;
+  }
+
   public PartType getType()
   {
     return type;

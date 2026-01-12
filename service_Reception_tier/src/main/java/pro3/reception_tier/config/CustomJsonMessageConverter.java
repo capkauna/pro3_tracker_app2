@@ -1,4 +1,4 @@
-package pro3.service_tier.config;
+package pro3.reception_tier.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature; // Import this
